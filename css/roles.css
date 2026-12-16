@@ -330,3 +330,21 @@ body.modal-open .cart-fab { visibility: hidden; }
 /* Hero a pantalla completa en cualquier resolución */
 .hero { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding-top: calc(var(--header-h) + 2rem); padding-bottom: clamp(2.5rem, 5vh, 4rem); }
 .hero__inner { align-items: center; }
+
+/* ===== Tipografía: Barlow Condensed (títulos, estilo rotulación industrial) + Barlow (texto) ===== */
+h1, h2,
+.subsection-title, .service h2, .track h3, .step h3, .type-panel h3, .loc h3, .delivery h3, .catalog-cta h3,
+.type-tab__label, .brand__text {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05;
+}
+.hero__title { line-height: .92; letter-spacing: 0; }
+.hero__title span { font-style: normal; font-weight: 700; text-transform: uppercase; color: var(--green-300); }
+.hero__lead { font-family: var(--font-body); font-weight: 500; line-height: 1.35; }
+.fleet__stats strong, .step__num, .history__badge strong, .price strong { font-family: var(--font-display); font-weight: 700; letter-spacing: .01em; }
+/* Nombres propios y títulos cortos: condensada pero sin mayúsculas, para leer bien */
+.product__name, .gallery__item figcaption strong, .value h4, .type-panel__side h4, .pm h2, .cart__head h2 {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: .01em; text-transform: none;
+}
+.product__name { font-size: 1.2rem; }
+.cart__head h2 { text-transform: uppercase; font-weight: 700; }
+.eyebrow { letter-spacing: .14em; }
