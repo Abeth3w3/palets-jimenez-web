@@ -57,17 +57,12 @@ function cardHTML(p, i) {
     <div class="product__body">
       <span class="product__ref">Ref. ${esc(p.id)}</span>
       <h3 class="product__name">${esc(p.name)}</h3>
-      <dl class="product__specs">
-        <div><dt>Material</dt><dd>${esc(labels.material[p.material])}</dd></div>
-        <div><dt>Dimensiones</dt><dd>${esc(p.sizeLabel)}</dd></div>
-        <div><dt>Peso del palet</dt><dd${p.weightKg == null ? ' class="pending"' : ''}>${p.weightKg == null ? PENDING : fmtKg(p.weightKg)}</dd></div>
-        <div class="is-load"><dt>Carga soportada</dt><dd${p.loadKg == null ? ' class="pending"' : ''}>${p.loadKg == null ? 'No indicada' : `≈ ${fmtKg(p.loadKg)}`}</dd></div>
-        <div><dt>Estado</dt><dd>${p.condition ? esc(labels.condition[p.condition]) : '<span class="pending">Sin especificar</span>'}</dd></div>
-        <div><dt>Línea</dt><dd>${esc(labels.line[p.line])}</dd></div>
-      </dl>
+      <p class="product__facts">
+        <span>${esc(p.sizeLabel)}</span>${p.loadKg != null ? `<span>Carga ≈ ${fmtKg(p.loadKg)}</span>` : ''}
+      </p>
       <div class="product__foot">
-        ${priceHTML(p)}
-        <button type="button" class="btn btn--outline btn--sm" data-product="${esc(p.id)}" aria-label="Ver detalles de ${esc(p.name)}">Ver detalles</button>
+        <span class="product__price">${typeof p.price === 'number' ? `${fmtEUR(p.price)}${p.priceUnit ? ` <small>${esc(p.priceUnit)}</small>` : ''}` : 'Consultar precio'}</span>
+        <button type="button" class="product__more" data-product="${esc(p.id)}" aria-label="Ver detalles de ${esc(p.name)}">Detalles <span aria-hidden="true">→</span></button>
       </div>
     </div>
   </li>`;
