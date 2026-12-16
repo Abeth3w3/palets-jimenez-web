@@ -309,3 +309,12 @@ body.modal-open .cart-fab { visibility: hidden; }
 .install__note { display: grid; gap: .25rem; font-size: var(--fs-xs); font-weight: 700; color: var(--navy-900); }
 .install__note input { width: 100%; padding: .5rem .7rem; border: 1.5px solid var(--gray-300); border-radius: var(--radius-sm); font: inherit; font-size: var(--fs-sm); font-weight: 400; }
 .cart__empty a:not(.btn) { color: var(--navy-700); font-weight: 600; }
+
+/* Botón «Quiero algo así»: abajo a la derecha y solo al pasar por encima (en táctil, siempre visible) */
+.gallery__item .idea-btn { top: auto; bottom: .9rem; right: .9rem; }
+@media (hover: hover) {
+  .gallery__item .idea-btn:not(.is-in) { opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s, transform .25s, background .2s, color .2s; }
+  .gallery__item:hover .idea-btn, .gallery__item:focus-within .idea-btn { opacity: 1; transform: none; pointer-events: auto; }
+  .gallery__item:hover figcaption, .gallery__item:focus-within figcaption { padding-right: 10.5rem; }
+}
+@media (hover: none) { .gallery__item figcaption { padding-right: 10.5rem; } }
