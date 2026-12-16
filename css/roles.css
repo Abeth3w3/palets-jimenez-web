@@ -326,3 +326,7 @@ body.modal-open .cart-fab { visibility: hidden; }
 .quick--wa:hover { background: #1ebe5b; border-color: #1ebe5b; color: #062b15; }
 .quick--wa small { color: #0b3d1f; opacity: .8; }
 .quick .quick__wa { background: #fff; fill: #25d366; stroke: none; padding: 8px; }
+
+/* Hero a pantalla completa en cualquier resolución */
+.hero { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding-top: calc(var(--header-h) + 2rem); padding-bottom: clamp(2.5rem, 5vh, 4rem); }
+.hero__inner { align-items: center; }
