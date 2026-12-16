@@ -115,7 +115,7 @@ export function initContact() {
   const params = new URLSearchParams(location.search);
   const product = products.find((p) => p.id === params.get('producto'));
   const type = params.get('tipo');
-  const fromCart = !product && params.has('pedido') && cart.items().length > 0;
+  const fromCart = !product && params.has('pedido') && !cart.isEmpty();
   if (product) {
     form.elements.type.value = product.line === 'decoracion' ? 'Decoración y mobiliario'
       : product.material === 'plastico' ? 'Palets de plástico' : 'Compra de palets';
@@ -124,11 +124,11 @@ export function initContact() {
     form.querySelector('[data-form-context]').innerHTML =
       `Consulta sobre: <strong>${esc(product.name)}</strong> (Ref. ${esc(product.id)}) · <a href="catalogo.html?producto=${encodeURIComponent(product.id)}">ver ficha</a>`;
   } else if (fromCart) {
-    form.elements.type.value = 'Compra de palets';
+    form.elements.type.value = cart.items().length ? 'Compra de palets' : 'Decoración y mobiliario';
     msg.value = orderText({ whatsapp: false });
     updateCounter();
     form.querySelector('[data-form-context]').innerHTML =
-      `Consulta sobre su pedido: <strong>${cart.count()} unidades</strong> de ${cart.items().length} referencias · <button type="button" class="link-btn" data-cart-open>revisar pedido</button>`;
+      `Consulta sobre su pedido: <strong>${esc(cart.summary())}</strong> · <button type="button" class="link-btn" data-cart-open>revisar pedido</button>`;
     form.querySelector('[data-cart-open]').addEventListener('click', () => cart.open());
   } else if (type && contactConfig.queryTypes.includes(type)) {
     form.elements.type.value = type;

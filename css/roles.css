@@ -279,3 +279,33 @@ body.modal-open .cart-fab { visibility: hidden; }
 }
 .product__body { min-width: 0; }
 .product__foot { flex-wrap: wrap; row-gap: .4rem; }
+
+/* ===== Ideas de decoración → «Mi pedido» ===== */
+.gallery__item { position: relative; }
+.gallery__item .idea-btn {
+  display: inline-flex; align-items: center; width: auto; height: auto; box-sizing: border-box;
+  position: absolute; top: .65rem; right: .65rem; z-index: 2; min-height: 36px; padding: .35rem .85rem;
+  border: 0; border-radius: 999px; background: rgb(255 255 255 / .95); color: var(--orange-700);
+  font: inherit; font-size: var(--fs-xs); font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgb(0 0 0 / .25);
+  transition: background .2s, color .2s, transform .2s;
+}
+.gallery__item .idea-btn:hover { background: var(--orange-600); color: #fff; transform: translateY(-1px); }
+.gallery__item .idea-btn.is-in { background: var(--green-600); color: #fff; }
+.gallery__item .idea-btn:focus-visible { outline: 3px solid var(--orange-600); outline-offset: 2px; }
+.lightbox__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem 1.25rem; }
+.lightbox__foot p { padding: 0; flex: 1 1 280px; }
+.idea-btn--box.is-in { background: var(--green-600); border-color: var(--green-600); }
+
+/* Panel: grupos e instalación */
+.cart__group { margin: 1rem 0 .1rem; font-family: var(--font-body); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+.cart__item--idea { grid-template-columns: 64px 1fr auto; row-gap: .6rem; }
+.cart__item--idea .install, .cart__item--idea .install__note { grid-column: 1 / -1; }
+.cart__item--idea .cart__info small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.install { margin: 0; padding: 0; border: 0; display: grid; gap: .35rem; }
+.install legend { padding: 0; margin-bottom: .35rem; font-size: var(--fs-xs); font-weight: 700; color: var(--navy-900); }
+.install__opt { display: flex; align-items: center; gap: .6rem; padding: .5rem .7rem; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm); font-size: var(--fs-sm); cursor: pointer; background: #fff; transition: border-color .2s, background .2s; }
+.install__opt:has(input:checked) { border-color: var(--green-600); background: var(--green-100); font-weight: 600; }
+.install__opt input { accent-color: var(--green-600); width: 18px; height: 18px; margin: 0; }
+.install__note { display: grid; gap: .25rem; font-size: var(--fs-xs); font-weight: 700; color: var(--navy-900); }
+.install__note input { width: 100%; padding: .5rem .7rem; border: 1.5px solid var(--gray-300); border-radius: var(--radius-sm); font: inherit; font-size: var(--fs-sm); font-weight: 400; }
+.cart__empty a:not(.btn) { color: var(--navy-700); font-weight: 600; }

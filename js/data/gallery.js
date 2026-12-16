@@ -8,6 +8,9 @@
  * category: 'sofas' | 'mesas' | 'camas' | 'estanterias' | 'jardin' | 'interior'
  * placeholder: true → hueco reservado sin foto real (sustituir cuando la haya).
  */
+/** Identificador estable de cada idea (nombre del archivo de la foto), usado en «Mi pedido». */
+export const ideaId = (g) => (g.src ? g.src.split('/').pop().replace(/\.\w+$/, '') : null);
+
 export const galleryCategories = {
   sofas: 'Sofás y sillones',
   mesas: 'Mesas',
