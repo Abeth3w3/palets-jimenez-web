@@ -11,11 +11,13 @@ import { initCatalog } from './modules/catalog.js';
 import { initLocations } from './modules/locations.js';
 import { initContact } from './modules/contact.js';
 import { initLegal } from './modules/legal.js';
+import { initCart } from './modules/cart.js';
 import { goTo } from './modules/utils.js';
 
 document.documentElement.classList.remove('no-js');
 
 renderLayout();
+initCart();
 
 const has = (selector) => document.querySelector(selector) !== null;
 if (has('[data-types-tabs]')) initTypes();

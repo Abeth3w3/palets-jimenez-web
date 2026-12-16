@@ -3,7 +3,8 @@
  * Todo se genera a partir de js/data/products.js.
  */
 import { products, labels } from '../data/products.js';
-import { esc, fmtKg, fmtEUR, orPending, openDialog, wireDialog, PENDING } from './utils.js';
+import { esc, fmtKg, fmtEUR, orPending, openDialog, wireDialog } from './utils.js';
+import { cart, bump } from './cart.js';
 
 const LOAD_BUCKETS = [
   { value: 'hasta300', label: 'Hasta 300 kg', test: (n) => n !== null && n <= 300 },
@@ -47,6 +48,12 @@ function badgesHTML(p) {
   ].join('');
 }
 
+function addButtonHTML(p) {
+  return cart.has(p.id)
+    ? `<button type="button" class="product__add is-in" data-cart-open="${esc(p.id)}" aria-label="${esc(p.name)} ya está en su pedido. Ver pedido">✓ En pedido</button>`
+    : `<button type="button" class="product__add" data-add="${esc(p.id)}" aria-label="Añadir ${esc(p.name)} al pedido">+ Añadir</button>`;
+}
+
 function cardHTML(p, i) {
   return `
   <li class="product" style="animation-delay:${Math.min(i, 8) * 40}ms">
@@ -56,13 +63,13 @@ function cardHTML(p, i) {
     </div>
     <div class="product__body">
       <span class="product__ref">Ref. ${esc(p.id)}</span>
-      <h3 class="product__name">${esc(p.name)}</h3>
+      <h3 class="product__name"><button type="button" class="product__open" data-product="${esc(p.id)}">${esc(p.name)}</button></h3>
       <p class="product__facts">
         <span>${esc(p.sizeLabel)}</span>${p.loadKg != null ? `<span>Carga ≈ ${fmtKg(p.loadKg)}</span>` : ''}
       </p>
       <div class="product__foot">
         <span class="product__price">${typeof p.price === 'number' ? `${fmtEUR(p.price)}${p.priceUnit ? ` <small>${esc(p.priceUnit)}</small>` : ''}` : 'Consultar precio'}</span>
-        <button type="button" class="product__more" data-product="${esc(p.id)}" aria-label="Ver detalles de ${esc(p.name)}">Detalles <span aria-hidden="true">→</span></button>
+        ${addButtonHTML(p)}
       </div>
     </div>
   </li>`;
@@ -88,9 +95,16 @@ function modalHTML(p) {
         ${p.notes ? `<div><dt>Observaciones</dt><dd>${esc(p.notes)}</dd></div>` : ''}
       </dl>
       ${priceHTML(p)}
-      <div class="pm__actions">
-        <a class="btn btn--primary" href="contacto.html?producto=${encodeURIComponent(p.id)}">Solicitar información</a>
-        <a class="btn btn--outline" href="tel:+34925521787">Llamar</a>
+      <form class="pm__order" data-add-form="${esc(p.id)}">
+        <label class="pm__qty">Unidades
+          <input type="number" name="qty" inputmode="numeric" min="1" max="9999" value="1" required>
+        </label>
+        <button class="btn btn--primary" type="submit">${cart.has(p.id) ? 'Añadir más al pedido' : 'Añadir al pedido'}</button>
+      </form>
+      <p class="pm__hint">Reúna varios palets y envíe la lista completa por WhatsApp de una sola vez.</p>
+      <div class="pm__actions pm__actions--quiet">
+        <a href="contacto.html?producto=${encodeURIComponent(p.id)}">Consultar solo este palet</a>
+        <a href="tel:+34925521787">Llamar al 925 52 17 87</a>
       </div>
     </div>
   </div>`;
@@ -165,10 +179,38 @@ export function initCatalog() {
   };
 
   form.addEventListener('change', render);
+
+  // Pedido: repintar tarjetas al cambiar; añadir con cantidad desde la ficha
+  document.addEventListener('cart:change', () => {
+    grid.querySelectorAll('.product').forEach((li) => {
+      const id = li.querySelector('[data-product]').dataset.product;
+      const btn = li.querySelector('.product__add');
+      const html = addButtonHTML(products.find((x) => x.id === id));
+      if (btn.outerHTML !== html) btn.outerHTML = html;
+    });
+  });
+  modal.addEventListener('submit', (e) => {
+    const f = e.target.closest('[data-add-form]');
+    if (!f) return;
+    e.preventDefault();
+    cart.add(f.dataset.addForm, Number(f.elements.qty.value));
+    modal.close();
+    bump();
+    cart.open();
+  });
   document.querySelectorAll('[data-catalog-reset]').forEach((b) => b.addEventListener('click', () => set({})));
 
   // Detalle de producto
   grid.addEventListener('click', (e) => {
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      cart.add(add.dataset.add, 1);
+      bump();
+      // El botón se sustituye al volver a pintar: devolvemos el foco al nuevo
+      grid.querySelector(`[data-cart-open="${CSS.escape(add.dataset.add)}"]`)?.focus();
+      return;
+    }
+    if (e.target.closest('[data-cart-open]')) { cart.open(); return; }
     const b = e.target.closest('[data-product]');
     if (!b) return;
     const p = products.find((x) => x.id === b.dataset.product);

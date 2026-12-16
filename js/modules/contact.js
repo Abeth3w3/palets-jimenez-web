@@ -5,6 +5,7 @@
 import { company, contactConfig } from '../data/company.js';
 import { products } from '../data/products.js';
 import { esc } from './utils.js';
+import { cart, orderText } from './cart.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+()\d\s.-]{9,20}$/;
@@ -114,6 +115,7 @@ export function initContact() {
   const params = new URLSearchParams(location.search);
   const product = products.find((p) => p.id === params.get('producto'));
   const type = params.get('tipo');
+  const fromCart = !product && params.has('pedido') && cart.items().length > 0;
   if (product) {
     form.elements.type.value = product.line === 'decoracion' ? 'Decoración y mobiliario'
       : product.material === 'plastico' ? 'Palets de plástico' : 'Compra de palets';
@@ -121,12 +123,19 @@ export function initContact() {
     updateCounter();
     form.querySelector('[data-form-context]').innerHTML =
       `Consulta sobre: <strong>${esc(product.name)}</strong> (Ref. ${esc(product.id)}) · <a href="catalogo.html?producto=${encodeURIComponent(product.id)}">ver ficha</a>`;
+  } else if (fromCart) {
+    form.elements.type.value = 'Compra de palets';
+    msg.value = orderText({ whatsapp: false });
+    updateCounter();
+    form.querySelector('[data-form-context]').innerHTML =
+      `Consulta sobre su pedido: <strong>${cart.count()} unidades</strong> de ${cart.items().length} referencias · <button type="button" class="link-btn" data-cart-open>revisar pedido</button>`;
+    form.querySelector('[data-cart-open]').addEventListener('click', () => cart.open());
   } else if (type && contactConfig.queryTypes.includes(type)) {
     form.elements.type.value = type;
   }
 
-  // Botones de WhatsApp: el mensaje inicial menciona el producto o el tipo de consulta si vienen en la URL
-  const waText = product
+  // Botones de WhatsApp: el mensaje inicial menciona el pedido, el producto o el tipo de consulta
+  const waText = fromCart ? orderText() : product
     ? `Hola, me interesa el producto «${product.name}» (Ref. ${product.id}). ¿Podrían indicarme precio y disponibilidad?`
     : type && contactConfig.queryTypes.includes(type)
       ? `Hola, quería información sobre: ${type}.`
