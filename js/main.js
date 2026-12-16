@@ -24,7 +24,7 @@ if (has('[data-types-tabs]')) initTypes();
 if (has('[data-gallery]')) initGallery();
 if (has('[data-locations]')) initLocations();
 if (has('[data-catalog-grid]')) initCatalog();
-if (has('[data-contact-form]')) initContact();
+if (has('[data-whatsapp]')) initContact();
 initLegal();
 initNav();
 initReveal();

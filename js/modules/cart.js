@@ -223,7 +223,7 @@ function build() {
       </a>
       <p class="cart__note">Es una solicitud de presupuesto: no se paga nada aquí. Le confirmamos precio, disponibilidad y transporte por WhatsApp.</p>
       <div class="cart__alt">
-        <a href="contacto.html?pedido=1">Prefiero enviarlo por formulario</a>
+        <a href="tel:+34925521787">Prefiero llamar: 925 52 17 87</a>
         <button type="button" data-cart-clear>Vaciar lista</button>
       </div>
     </div>`;

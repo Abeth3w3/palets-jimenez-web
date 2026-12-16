@@ -318,3 +318,11 @@ body.modal-open .cart-fab { visibility: hidden; }
   .gallery__item:hover figcaption, .gallery__item:focus-within figcaption { padding-right: 10.5rem; }
 }
 @media (hover: none) { .gallery__item figcaption { padding-right: 10.5rem; } }
+
+/* ===== Contacto: solo contacto directo ===== */
+.contact__grid { grid-template-columns: 1fr !important; max-width: 760px; }
+.contact__info .quick-actions { grid-template-columns: 1fr; }
+.quick--wa { background: #25d366; border-color: #25d366; color: #0b3d1f; }
+.quick--wa:hover { background: #1ebe5b; border-color: #1ebe5b; color: #062b15; }
+.quick--wa small { color: #0b3d1f; opacity: .8; }
+.quick .quick__wa { background: #fff; fill: #25d366; stroke: none; padding: 8px; }

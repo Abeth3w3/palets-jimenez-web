@@ -5,6 +5,7 @@
 import { products, labels } from '../data/products.js';
 import { esc, fmtKg, fmtEUR, orPending, openDialog, wireDialog } from './utils.js';
 import { cart, bump } from './cart.js';
+import { company } from '../data/company.js';
 
 const LOAD_BUCKETS = [
   { value: 'hasta300', label: 'Hasta 300 kg', test: (n) => n !== null && n <= 300 },
@@ -103,7 +104,7 @@ function modalHTML(p) {
       </form>
       <p class="pm__hint">Reúna varios palets y envíe la lista completa por WhatsApp de una sola vez.</p>
       <div class="pm__actions pm__actions--quiet">
-        <a href="contacto.html?producto=${encodeURIComponent(p.id)}">Consultar solo este palet</a>
+        <a href="https://wa.me/${company.whatsapp.number}?text=${encodeURIComponent(`Hola, me interesa el producto «${p.name}» (Ref. ${p.id}). ¿Podrían indicarme precio y disponibilidad?`)}" target="_blank" rel="noopener noreferrer">Consultar solo este palet por WhatsApp</a>
         <a href="tel:+34925521787">Llamar al 925 52 17 87</a>
       </div>
     </div>

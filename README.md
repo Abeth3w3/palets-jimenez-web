@@ -4,7 +4,7 @@ Rediseño de paletsjimenez.com en tres páginas, con la paleta "360° Logística
 
 - **index.html**: página única con scroll y las secciones Inicio, Empresa, Procesos, Palets, Decoración y Ubicaciones.
 - **catalogo.html**: catálogo con filtros y fichas de producto.
-- **contacto.html**: datos de contacto y formulario.
+- **contacto.html**: contacto directo (WhatsApp, teléfono, correo, dirección). Sin formulario.
 
 Cabecera y pie se generan desde `js/modules/layout.js` (un solo sitio para editar el menú). Es HTML, CSS y JavaScript sin dependencias ni paso de compilación, así que funciona en cualquier alojamiento estático (el mismo IONOS actual, Netlify, etc.).
 
@@ -49,8 +49,9 @@ assets/fonts/              Archivo + Fraunces alojadas localmente (no se llama a
 
 - `catalogo.html?material=madera`, `?linea=decoracion`, `?carga=mas1000`, `?estado=seminuevo`, `?medida=…`, `?precio=…`, `?orden=…`: abren el catálogo ya filtrado. Al cambiar filtros, la URL se actualiza y se puede compartir.
 - `catalogo.html?producto=013`: abre directamente la ficha de un producto.
-- `contacto.html?producto=013`: rellena la consulta con ese producto.
-- `contacto.html?tipo=Transporte%20y%20entregas`: preselecciona el tipo de consulta (tiene que ser uno de los de `company.js`).
+- `contacto.html?producto=013`: el WhatsApp se abre con un mensaje sobre ese producto.
+- `contacto.html?tipo=Transporte%20y%20entregas`: el WhatsApp se abre con ese tipo de consulta (tiene que ser uno de los de `company.js`).
+- `contacto.html?pedido=1`: el WhatsApp se abre con la lista de «Mi pedido».
 
 ## Formulario de contacto
 
