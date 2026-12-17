@@ -197,7 +197,6 @@ export function initCatalog() {
     cart.add(f.dataset.addForm, Number(f.elements.qty.value));
     modal.close();
     bump();
-    cart.open();
   });
   document.querySelectorAll('[data-catalog-reset]').forEach((b) => b.addEventListener('click', () => set({})));
 

@@ -83,7 +83,7 @@ export const cart = {
   set(id, qty) { const it = items.find((i) => i.id === id); if (it) { undo = null; it.qty = clamp(qty); save(); } },
   remove(id) { keepUndo(`«${byId(id)?.name}» quitado del pedido.`); items = items.filter((i) => i.id !== id); save(); },
   removeIdea(id) { keepUndo(`«${ideaById(id)?.title}» quitado del pedido.`); ideas = ideas.filter((i) => i.id !== id); save(); },
-  clear() { keepUndo('Lista vaciada.'); items = []; ideas = []; save(); },
+  clear() { keepUndo(`Lista vaciada (${summary()}).`); items = []; ideas = []; save(); },
   open: () => openCart(),
 };
 
@@ -249,7 +249,7 @@ function build() {
     const ri = e.target.closest('[data-remove-idea]');
     if (ri) { cart.removeIdea(ri.dataset.removeIdea); return; }
     if (e.target.closest('[data-undo]')) { restore(); return; }
-    if (e.target.closest('[data-cart-clear]') && confirm(`Se quitarán de la lista ${summary()}. Podrá deshacerlo justo después. ¿Vaciar la lista?`)) cart.clear();
+    if (e.target.closest('[data-cart-clear]')) cart.clear();
   });
   dialog.addEventListener('close', () => { if (undo) { undo = null; render(); } });
   dialog.addEventListener('change', (e) => {
