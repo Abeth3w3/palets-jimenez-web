@@ -7,7 +7,7 @@ function ideaButtonHTML(g, cls = 'idea-btn') {
   const id = ideaId(g);
   return cart.hasIdea(id)
     ? `<button type="button" class="${cls} is-in" data-cart-open="${esc(id)}" aria-label="${esc(g.title)} ya está en su pedido. Ver pedido">✓ En mi pedido</button>`
-    : `<button type="button" class="${cls}" data-idea="${esc(id)}" aria-label="Quiero algo así: ${esc(g.title)}. Añadir al pedido">+ Quiero algo así</button>`;
+    : `<button type="button" class="${cls}" data-idea="${esc(id)}" aria-label="Quiero algo así: ${esc(g.title)}. Añadir al pedido"><span aria-hidden="true">+</span><span class="idea-btn__text"> Quiero algo así</span></button>`;
 }
 
 export function initGallery() {

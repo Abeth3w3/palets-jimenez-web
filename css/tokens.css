@@ -30,7 +30,7 @@
   --green-100: #e3f2e8;
   /* Naranja industrial (botones de acción) */
   --orange-700: #b83f00;
-  --orange-600: #e65100;
+  --orange-600: #cc4700; /* #E65100 de la paleta, oscurecido para contraste AA (4,7:1 con blanco) */
   --orange-100: #ffe7d9;
   /* Neutros */
   --white: #ffffff;

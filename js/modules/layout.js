@@ -78,6 +78,7 @@ export function renderLayout() {
             ${company.mobile2 ? `<li><a href="${telHref(company.mobile2)}">Móvil ${esc(company.mobile2)}</a></li>` : ""}
             <li><a href="mailto:${esc(company.email)}">${esc(company.email)}</a></li>
             <li>${esc(company.schedule.days)}</li>
+            <li><a href="contacto.html#ayuda">Preguntas frecuentes</a></li>
           </ul>
         </div>
         <div>

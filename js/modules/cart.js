@@ -12,6 +12,7 @@ const KEY = 'pj-pedido';
 const MAX = 9999;
 const WA_ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3Z"/></svg>';
 const BOX_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></svg>';
+const TRASH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
 
 
 const byId = (id) => products.find((p) => p.id === id);
@@ -68,21 +69,28 @@ export const cart = {
   summary: () => summary(),
   add(id, qty = 1) {
     if (!byId(id)) return;
+    undo = null;
     const it = items.find((i) => i.id === id);
     if (it) it.qty = clamp(it.qty + qty); else items.push({ id, qty: clamp(qty) });
     save();
   },
   addIdea(id) {
     if (!ideaById(id) || cart.hasIdea(id)) return;
+    undo = null;
     ideas.push({ id, install: 'consejo', note: '' });
     save();
   },
-  set(id, qty) { const it = items.find((i) => i.id === id); if (it) { it.qty = clamp(qty); save(); } },
-  remove(id) { items = items.filter((i) => i.id !== id); save(); },
-  removeIdea(id) { ideas = ideas.filter((i) => i.id !== id); save(); },
-  clear() { items = []; ideas = []; save(); },
+  set(id, qty) { const it = items.find((i) => i.id === id); if (it) { undo = null; it.qty = clamp(qty); save(); } },
+  remove(id) { keepUndo(`«${byId(id)?.name}» quitado del pedido.`); items = items.filter((i) => i.id !== id); save(); },
+  removeIdea(id) { keepUndo(`«${ideaById(id)?.title}» quitado del pedido.`); ideas = ideas.filter((i) => i.id !== id); save(); },
+  clear() { keepUndo('Lista vaciada.'); items = []; ideas = []; save(); },
   open: () => openCart(),
 };
+
+/** «Deshacer»: copia del pedido antes de quitar algo, visible hasta el siguiente cambio o al cerrar. */
+let undo = null;
+function keepUndo(text) { undo = { text, items: items.map((i) => ({ ...i })), ideas: ideas.map((i) => ({ ...i })) }; }
+function restore() { if (!undo) return; ({ items, ideas } = undo); undo = null; save(); }
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -149,7 +157,7 @@ function itemHTML(i) {
       <input type="number" inputmode="numeric" min="1" max="${MAX}" value="${i.qty}" data-qty-input="${esc(p.id)}" aria-label="Unidades">
       <button type="button" data-qty="1" data-id="${esc(p.id)}" aria-label="Añadir una unidad">+</button>
     </div>
-    <button type="button" class="cart__remove" data-remove="${esc(p.id)}" aria-label="Quitar ${esc(p.name)} del pedido">×</button>
+    <button type="button" class="cart__remove" data-remove="${esc(p.id)}" aria-label="Quitar ${esc(p.name)} del pedido" title="Quitar">${TRASH_ICON}</button>
   </li>`;
 }
 
@@ -163,7 +171,7 @@ function ideaHTML(i) {
       <span class="cart__name">${esc(g.title)}</span>
       <small>${esc(g.text)}</small>
     </div>
-    <button type="button" class="cart__remove" data-remove-idea="${esc(i.id)}" aria-label="Quitar la idea ${esc(g.title)}">×</button>
+    <button type="button" class="cart__remove" data-remove-idea="${esc(i.id)}" aria-label="Quitar la idea ${esc(g.title)}" title="Quitar">${TRASH_ICON}</button>
     <fieldset class="install">
       <legend>¿Quién lo monta?</legend>
       ${Object.entries(INSTALL).map(([k, o]) => `
@@ -187,12 +195,13 @@ function render() {
   const foot = dialog.querySelector('[data-cart-foot]');
   dialog.querySelector('[data-cart-summary]').textContent = summary();
   foot.hidden = cart.isEmpty();
-  body.innerHTML = cart.isEmpty()
+  const undoHTML = undo ? `<p class="cart__undo" role="status"><span>${esc(undo.text)}</span><button type="button" data-undo>Deshacer</button></p>` : '';
+  body.innerHTML = undoHTML + (cart.isEmpty()
     ? `<div class="cart__empty">${BOX_ICON}<p>Aún no ha añadido palets ni ideas de decoración.</p><a class="btn btn--primary" href="catalogo.html">Ver catálogo</a><a href="index.html#decoracion">Ver ideas de decoración</a></div>`
     : [
       items.length ? `<h3 class="cart__group">Palets</h3><ul class="cart__list">${items.map(itemHTML).join('')}</ul>` : '',
       ideas.length ? `<h3 class="cart__group">Decoración</h3><ul class="cart__list">${ideas.map(ideaHTML).join('')}</ul>` : '',
-    ].join('');
+    ].join(''));
   updateLinks();
 }
 
@@ -239,8 +248,10 @@ function build() {
     if (r) { cart.remove(r.dataset.remove); return; }
     const ri = e.target.closest('[data-remove-idea]');
     if (ri) { cart.removeIdea(ri.dataset.removeIdea); return; }
-    if (e.target.closest('[data-cart-clear]') && confirm('¿Vaciar la lista del pedido?')) cart.clear();
+    if (e.target.closest('[data-undo]')) { restore(); return; }
+    if (e.target.closest('[data-cart-clear]') && confirm(`Se quitarán de la lista ${summary()}. Podrá deshacerlo justo después. ¿Vaciar la lista?`)) cart.clear();
   });
+  dialog.addEventListener('close', () => { if (undo) { undo = null; render(); } });
   dialog.addEventListener('change', (e) => {
     const inp = e.target.closest('[data-qty-input]');
     if (inp) cart.set(inp.dataset.qtyInput, inp.value);

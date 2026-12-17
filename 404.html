@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · Palets Jiménez</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#102A43">
+  <!-- GitHub Pages sirve esta página en cualquier ruta inexistente: fijamos la base para que carguen estilos y scripts -->
+  <script>
+    (function () {
+      var seg = location.pathname.split('/')[1];
+      var base = /github\.io$/.test(location.hostname) && seg ? '/' + seg + '/' : '/';
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/roles.css">
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header" data-header></header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="eyebrow eyebrow--light">Error 404</p>
+        <h1 id="page-title">No encontramos esta página</h1>
+        <p class="lead">Puede que la dirección esté mal escrita o que la página ya no exista. Su lista de «Mi pedido» sigue guardada.</p>
+        <p class="error-actions">
+          <a class="btn btn--primary btn--lg" href="index.html">Ir al inicio</a>
+          <a class="btn btn--light btn--lg" href="catalogo.html">Ver catálogo</a>
+          <a class="btn btn--light btn--lg" href="contacto.html">Contacto</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
